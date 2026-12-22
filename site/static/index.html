@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique en règle : audit gratuit des mentions légales de ta boutique</title>
+<meta name="description" content="Colle l'adresse de ta boutique en ligne et vois en 20 secondes les 11 informations légales qu'on n'a pas trouvées. Gratuit, sans inscription.">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="brand">Boutique en règle</p>
+    <h1>Ta boutique en ligne affiche-t-elle les 11 infos légales ?</h1>
+    <p class="sub">Colle l'adresse de ta boutique. En 20 secondes, tu vois ce qu'on n'a pas trouvé et comment le corriger. Gratuit, sans inscription.</p>
+    <form id="audit-form" autocomplete="off">
+      <label for="url" class="sr">Adresse de ta boutique</label>
+      <input id="url" name="url" type="text" inputmode="url" placeholder="maboutique.fr" required>
+      <button type="submit" id="go">Lancer l'audit gratuit</button>
+    </form>
+    <p class="note">Repérage automatique, pas un conseil juridique.</p>
+  </header>
+
+  <section id="loading" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p>On lit les pages publiques de ta boutique…</p>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section id="result" hidden>
+    <div class="score-card">
+      <p class="score"><span id="score"></span><span class="total">/<span id="total"></span></span></p>
+      <p id="score-text"></p>
+      <p class="small" id="audited-url"></p>
+    </div>
+    <ul id="checks" class="checks"></ul>
+    <p class="small disclaimer" id="disclaimer"></p>
+
+    <div class="cta" id="cta">
+      <h2>Tout corriger en une fois</h2>
+      <p>Le pack « Tout corriger » : les textes à copier-coller (mentions légales, CGV, rétractation, confidentialité) et un guide pas à pas pour ta boutique. <strong>29 €</strong>, paiement unique.</p>
+      <form id="lead-form">
+        <label for="email">Ton e-mail (pour recevoir le rapport détaillé)</label>
+        <input id="email" type="email" placeholder="toi@exemple.fr" required>
+        <button type="submit" data-pack="1">Je veux le pack à 29 €</button>
+        <button type="submit" data-pack="0" class="secondary">Juste le rapport gratuit par e-mail</button>
+      </form>
+      <p id="lead-ok" class="ok" hidden></p>
+      <p class="small">Ton e-mail sert uniquement à t'envoyer le rapport et, si tu le demandes, le pack. Aucune revente. <a href="/confidentialite">Confidentialité</a>.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>Les 11 points vérifiés</h2>
+    <ol>
+      <li>Page de mentions légales</li>
+      <li>SIRET / SIREN / RCS / RM</li>
+      <li>Hébergeur identifié</li>
+      <li>E-mail ou téléphone de contact</li>
+      <li>Conditions générales de vente</li>
+      <li>Droit de rétractation de 14 jours</li>
+      <li>Garantie légale de conformité</li>
+      <li>Garantie des vices cachés</li>
+      <li>Médiateur de la consommation</li>
+      <li>Lien ou bouton de rétractation (obligatoire depuis le 19/06/2026)</li>
+      <li>Politique de confidentialité</li>
+    </ol>
+    <p class="small">Sur 114 boutiques françaises analysées, 77 % avaient au moins 2 de ces infos introuvables.</p>
+    <p class="small">« Introuvable » veut dire que notre script ne l'a pas trouvé sur les pages publiques (un texte dans une image ou une page au nom inhabituel peut lui échapper). Ce n'est pas un avis juridique : en cas de doute, demande à un professionnel du droit.</p>
+  </section>
+</main>
+<footer>
+  <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · Aucun cookie
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
