@@ -4,7 +4,8 @@ import * as THREE from "three";
 export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat";
 
 const cap = (r: number, h: number, seg = 9) => {
-  // faceted dome covering the top of the head
+  // faceted dome covering the top of the head. The flats of a faceted dome lie inside its radius: widen it so they clear the skin
+  r /= Math.cos(Math.PI / seg);
   const g = new THREE.SphereGeometry(r, seg, 4, 0, Math.PI * 2, 0, Math.PI / 2);
   g.scale(1, h / r, 1);
   return g;
@@ -53,18 +54,18 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, box, mat, [0.5, -0.1, -0.2], [0, 0, 0.12], [0.36, 1.7, 0.36]);
       break;
     case "tufts": // H05
-      add(grp, cap(R, 0.36), mat, [0, 0.92, 0]);
-      for (let i = 0; i < 6; i++) add(grp, spike, mat, [Math.cos(i * 1.05) * 0.36, 1.2, Math.sin(i * 1.05) * 0.36], [Math.sin(i) * 0.5, 0, Math.cos(i * 2) * 0.5], [0.8, 0.7, 0.8]);
+      add(grp, cap(R, 0.4), mat, [0, 0.98, 0]);
+      for (let i = 0; i < 6; i++) add(grp, spike, mat, [Math.cos(i * 1.05) * 0.36, 1.36, Math.sin(i * 1.05) * 0.36], [Math.sin(i) * 0.5, 0, Math.cos(i * 2) * 0.5], [0.8, 0.7, 0.8]);
       break;
     case "bun": // H06
-      add(grp, cap(R, 0.4), mat, [0, 0.9, 0]);
+      add(grp, cap(R, 0.42), mat, [0, 0.95, 0]);
       add(grp, new THREE.IcosahedronGeometry(0.26, 0), mat, [0, 1.42, -0.1]);
       break;
     case "curly": // H07
       for (let i = 0; i < 9; i++) add(grp, new THREE.IcosahedronGeometry(0.3, 0), mat, [Math.cos(i * 0.7) * 0.42 * (i < 8 ? 1 : 0), 0.95 + (i % 3) * 0.13, Math.sin(i * 0.7) * 0.42 * (i < 8 ? 1 : 0) - 0.05]);
       break;
     case "spikyTop": // H08
-      add(grp, cap(R, 0.3), mat, [0, 0.92, 0]);
+      add(grp, cap(R, 0.44), mat, [0, 0.9, 0]);
       for (let i = 0; i < 7; i++) add(grp, spike, mat, [Math.cos(i * 0.9) * 0.3, 1.32, Math.sin(i * 0.9) * 0.3], [0, i, 0], [0.9, 1.3, 0.9]);
       break;
     case "rainHat": // a domed hat with a wide brim, lower at the back

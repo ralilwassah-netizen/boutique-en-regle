@@ -30,3 +30,5 @@ sfx/whoosh_short.wav
 # voice-overs stay local (licence, size); the original is in the ElevenLabs history
 projects/*/audio/
 projects/*/words_raw.json
+projects/*/sheet_*.json
+projects/*/test_*.json

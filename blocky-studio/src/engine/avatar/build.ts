@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
+import { buildBodyExtras, buildHeadExtras } from "./extras";
 import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
 
@@ -69,6 +70,8 @@ export class Avatar {
     this.headMat = mat({ roughness: 0.7 });
     this.head.add(shadow(new THREE.Mesh(headGeometry(), this.headMat)));
     this.head.add(buildHair(def.hair.style, def.hair.color));
+    if (def.extras) { this.head.add(buildHeadExtras(def.extras)); this.lean.add(buildBodyExtras(def.extras)); }
+    this.root.scale.setScalar(def.scale ?? 1);
     this.lean.add(this.head);
     this.setExpression(expression);
   }

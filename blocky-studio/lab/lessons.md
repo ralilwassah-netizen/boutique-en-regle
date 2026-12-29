@@ -76,5 +76,8 @@ Earlier:
 
 ## Built in
 
+- **Skin showed through faceted hair** (bun, tufts, spikyTop; seen while casting "doors"): the dome is now widened to clear the head (`avatar/hair.ts`).
+- **Characters can wear identity pieces** (`avatar/extras.ts`): in cast.json, `"extras": { beard, moustache, glasses, topHat, hatBand, badge, backpack }`, each a colour, and `"scale": 0.74` for a small child.
+
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
