@@ -122,6 +122,14 @@ snd = lambda t, w=None, **kw: {"type": t, **({"word": w} if w is not None else {
 
 exec(open(os.path.join(HERE, "shots.py"), encoding="utf-8").read())
 
+# doors, steps and night wind (made by scripts/synth_sfx.py). The narrator says the creak never came on the dark morning: no creak there.
+DOORS = {"hook": [snd("creak_small", gain=-5)], "bathroom": [snd("creak_small", 12, gain=-5)], "trying": [snd("creak_small", gain=-6)], "trying2": [snd("creak_small", gain=-8)],
+         "shut": [snd("door_shut", 50)], "giantcreak": [snd("creak_big", 68, lead=0.35, gain=3)], "everymorning": [snd("creak_big", 293, gain=-7)], "creak": [snd("creak_big", 330, lead=0.15, gain=4)],
+         "footsteps": [snd("footsteps", gain=3)], "push2": [snd("creak_big", 373, gain=-2)], "push3": [snd("creak_big", 374, gain=3)], "still": [snd("creak_small", gain=-5)],
+         "thenone": [snd("wind_night", dur=round((fr(375) - fr(184)) / 30, 3), gain=-3)]}
+for s in shots: s["sfx"] = list(s.get("sfx") or []) + DOORS.pop(s["id"], [])
+assert not DOORS, DOORS
+
 # every face stays alive: an actor left on one expression gets a second one half-way through the shot
 for i, s in enumerate(shots):
     nxt = shots[i + 1]["cue"] if i + 1 < len(shots) else len(W) - 1

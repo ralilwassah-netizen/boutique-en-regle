@@ -47,3 +47,6 @@ How to place them:
 | `crowd_panic` | 11.73 s | background layer (give it `dur`) | Crowd Screaming |
 | `crowd_cheer` | 5.13 s | background layer (give it `dur`) | Short Crowd Cheer 2.flac |
 | `hiss` | 3.0 s | single event | Steam.wav |
+
+## Made in code (no recording, no licence): `scripts/synth_sfx.py`
+`creak_big` (giant door), `creak_small` (house doors), `door_shut`, `footsteps`, `wind_night` (background layer, give it `dur`).

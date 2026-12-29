@@ -159,6 +159,11 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "creak_small",
+     "at": 0,
+     "gain": -5
     }
    ]
   },
@@ -518,7 +523,14 @@
      "label": "BATHROOM"
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": [
+    {
+     "type": "creak_small",
+     "word": 12,
+     "gain": -5
+    }
+   ]
   },
   {
    "id": "castle",
@@ -998,7 +1010,8 @@
      "light": 15
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "fridge2",
@@ -1317,7 +1330,8 @@
      "color": "#ff7a2a"
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "volcano",
@@ -1965,7 +1979,8 @@
      "walk": 0.6,
      "bothWays": true
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "trying",
@@ -2113,6 +2128,11 @@
     {
      "type": "whoosh_short",
      "at": 0
+    },
+    {
+     "type": "creak_small",
+     "at": 0,
+     "gain": -6
     }
    ]
   },
@@ -2257,6 +2277,11 @@
     {
      "type": "whoosh_short",
      "at": 0
+    },
+    {
+     "type": "creak_small",
+     "at": 0,
+     "gain": -8
     }
    ]
   },
@@ -2692,7 +2717,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "shut",
@@ -2848,6 +2874,10 @@
    "sfx": [
     {
      "type": "hit",
+     "word": 50
+    },
+    {
+     "type": "door_shut",
      "word": 50
     }
    ]
@@ -3645,7 +3675,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "hears",
@@ -4053,7 +4084,8 @@
      "seed": 8,
      "mood": "worried"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "giantcreak",
@@ -4259,6 +4291,12 @@
      "type": "riser_fear",
      "word": 65,
      "gain": -6
+    },
+    {
+     "type": "creak_big",
+     "word": 68,
+     "lead": 0.35,
+     "gain": 3
     }
    ]
   },
@@ -4670,7 +4708,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "me",
@@ -5475,7 +5514,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "school",
@@ -5604,7 +5644,8 @@
      "label": "SCHOOL"
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "school2",
@@ -6445,7 +6486,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "jar",
@@ -7199,7 +7241,8 @@
      "spears": 0,
      "seed": 4
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "whereever",
@@ -8436,7 +8479,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "wrongway",
@@ -8844,7 +8888,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "everyone",
@@ -9266,7 +9311,8 @@
      "seed": 8,
      "mood": "cheer"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "slump",
@@ -9648,7 +9694,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "grandpa",
@@ -10192,7 +10239,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "said",
@@ -10445,7 +10493,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "ago",
@@ -10941,7 +10990,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "never",
@@ -11535,6 +11585,12 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": 68.867,
+     "gain": -3
     }
    ]
   },
@@ -11979,7 +12035,8 @@
      "seed": 8,
      "mood": "worried"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "nosun",
@@ -12406,7 +12463,8 @@
      "seed": 8,
      "mood": "stunned"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "every",
@@ -14355,7 +14413,8 @@
      "seed": 8,
      "mood": "worried"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "tensteps",
@@ -14544,7 +14603,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "rope",
@@ -15005,7 +15065,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "short",
@@ -15613,7 +15674,8 @@
      "seed": 8,
      "mood": "worried"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "normal",
@@ -16037,7 +16099,8 @@
      "seed": 8,
      "mood": "stunned"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "walkedin",
@@ -16379,7 +16442,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "hand2",
@@ -16738,7 +16802,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "turn",
@@ -16918,7 +16983,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "late",
@@ -17585,7 +17651,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "everymorning",
@@ -17791,7 +17858,14 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": [
+    {
+     "type": "creak_big",
+     "word": 293,
+     "gain": -7
+    }
+   ]
   },
   {
    "id": "threeyears",
@@ -18017,7 +18091,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "back",
@@ -18445,7 +18520,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "nowrong2",
@@ -19549,7 +19625,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "everybody",
@@ -19754,7 +19831,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "pushed",
@@ -20290,6 +20368,12 @@
     {
      "type": "hit",
      "at": 0
+    },
+    {
+     "type": "creak_big",
+     "word": 330,
+     "lead": 0.15,
+     "gain": 4
     }
    ]
   },
@@ -20952,7 +21036,8 @@
      "seed": 8,
      "mood": "stunned"
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "stopped",
@@ -21456,7 +21541,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "footsteps",
@@ -21664,6 +21750,11 @@
      "type": "pop_soft",
      "at": 0,
      "gain": -2
+    },
+    {
+     "type": "footsteps",
+     "at": 0,
+     "gain": 3
     }
    ]
   },
@@ -21842,7 +21933,8 @@
      ]
     }
    ],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "hand3",
@@ -23003,6 +23095,11 @@
      "type": "hit",
      "at": 0,
      "gain": -2
+    },
+    {
+     "type": "creak_big",
+     "word": 373,
+     "gain": -2
     }
    ]
   },
@@ -23296,6 +23393,11 @@
     {
      "type": "hit",
      "at": 0
+    },
+    {
+     "type": "creak_big",
+     "word": 374,
+     "gain": 3
     }
    ]
   },
@@ -24498,7 +24600,8 @@
     ]
    },
    "vfx": [],
-   "crowds": []
+   "crowds": [],
+   "sfx": []
   },
   {
    "id": "theirs",
@@ -24937,7 +25040,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "wiped",
@@ -25185,7 +25289,8 @@
      "spears": 0,
      "seed": 9
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "bag",
@@ -26531,7 +26636,8 @@
      "spears": 0,
      "seed": 8
     }
-   ]
+   ],
+   "sfx": []
   },
   {
    "id": "still",
@@ -26665,6 +26771,11 @@
     {
      "type": "whoosh_quick",
      "at": 0
+    },
+    {
+     "type": "creak_small",
+     "at": 0,
+     "gain": -5
     }
    ]
   },

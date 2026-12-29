@@ -4,7 +4,7 @@
 
 | # | Start (s) | Length (s) | Words | Set | Look | Who (faces) (gestures) | Crowd / effects | Camera | Sound |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 0.00 | 1.87 | In this world, every door opens | nightField | INTERIOR_NEUTRAL | kid [smug → bigHappy] (pointAt) | door | medium, push-in 18 % | whoosh_air |
+| 1 | 0.00 | 1.87 | In this world, every door opens | nightField | INTERIOR_NEUTRAL | kid [smug → bigHappy] (pointAt) | door | medium, push-in 18 % | whoosh_air, creak_small |
 | 2 | 1.87 | 0.83 | somewhere new | nightField | INTERIOR_NEUTRAL | teacher [hollowShock] (shrugOut) | door | medium, push-in 18 % | pop_soft_in |
 | 3 | 2.70 | 1.23 | each morning. | aerialKingdoms | DAY_SUN | — | — | very wide, push-in 13 % | transition |
 | 4 | 3.93 | 1.43 | You see, your bathroom might | nightField | INTERIOR_NEUTRAL | kid [neutralTalk → eyesClosedTalk] (walk) | door | medium, push-in 12 % | — |
@@ -13,8 +13,8 @@
 | 7 | 7.77 | 0.53 | and found a | kitchen | INTERIOR_NEUTRAL | teacher [hollowShock] | props, lamp | close-up, push-in 4 %, shake | — |
 | 8 | 8.30 | 1.07 | volcano. | volcano | DAY_SUN | teacher [scream → hollowShock] (armsUp) | embers | very wide, shake | hit |
 | 9 | 9.37 | 1.17 | To get home, you just | fireStreet | DAY_SUN | kid [neutralTalk → eyesClosedTalk] (walk) | 9 fire crowd, 9 water crowd, door, door, door, door, door, door, door, door, door, door, door, door | wide, push-in 7 % | — |
-| 10 | 10.53 | 0.80 | keep trying doors | nightField | INTERIOR_NEUTRAL | kid [deadpan → nervous] (reachForward) | door | medium, whip-in, push-in 32 % | whoosh_short |
-| 11 | 11.33 | 0.73 | until you see | nightField | INTERIOR_NEUTRAL | kid [bigHappy] (reachForward) | door | medium, whip-in, push-in 33 % | whoosh_short |
+| 10 | 10.53 | 0.80 | keep trying doors | nightField | INTERIOR_NEUTRAL | kid [deadpan → nervous] (reachForward) | door | medium, whip-in, push-in 32 % | whoosh_short, creak_small |
+| 11 | 11.33 | 0.73 | until you see | nightField | INTERIOR_NEUTRAL | kid [bigHappy] (reachForward) | door | medium, whip-in, push-in 33 % | whoosh_short, creak_small |
 | 12 | 12.07 | 1.27 | your own couch. | kitchen | INTERIOR_NEUTRAL | kid [happyArcs → bigHappy] (armsUp) | couch, props | medium, push-in 13 % | pop_soft |
 | 13 | 13.33 | 1.70 | And there's only one rule. | tabletPlaza | DAY_COOL | mayor [angryTalk → smug] (pointUp) | 14 fire crowd, 14 water crowd | medium, push-in 17 % | — |
 | 14 | 15.03 | 2.10 | Always shut the door behind you. | nightField | INTERIOR_NEUTRAL | kid [neutralTalk → smug] (reachForward) | door | medium, push-in 17 %, shake | — |
@@ -47,7 +47,7 @@
 | 41 | 55.30 | 1.63 | But three years ago, | kitchen | INTERIOR_NEUTRAL | grandpa [dotSmile → happyArcs] (walk); kid [happyArcs → dotSmile] (wave) | couch, props, door | medium, push-in 10 % | clock_tick |
 | 42 | 56.93 | 0.83 | he went out for bread | kitchen | INTERIOR_NEUTRAL | grandpa [bigHappy → happyArcs] (wave) | couch, props, door | medium, push-in 11 % | — |
 | 43 | 57.77 | 1.93 | and never came back. | kitchen | INTERIOR_NEUTRAL | kid [worried → nervous] (slump) | couch, props, door | medium, push-in 15 % | clock_tick |
-| 44 | 59.70 | 1.43 | Then one morning, | fireStreet | NIGHT_EMBER | — | 10 fire crowd, 10 water crowd, door, door, door, door, door, door, door, door, door, door, door, door, stars | very wide, push-in 12 % | transition |
+| 44 | 59.70 | 1.43 | Then one morning, | fireStreet | NIGHT_EMBER | — | 10 fire crowd, 10 water crowd, door, door, door, door, door, door, door, door, door, door, door, door, stars | very wide, push-in 12 % | transition, wind_night |
 | 45 | 61.13 | 1.60 | the creak never came. | fireStreet | NIGHT_EMBER | pell [worried → nervous]; teacher [nervous → worried] | 18 fire crowd, 18 water crowd, door, door, door, door, door, door, door, door, door, door, door, door, stars | medium, push-in 13 % | — |
 | 46 | 62.73 | 1.47 | And neither did the sun. | fireStreet | NIGHT_EMBER | kid [worried → blank] (lookUp) | 16 fire crowd, 16 water crowd, door, door, door, door, door, door, door, door, door, door, door, door, stars | medium, push-in 11 % | — |
 | 47 | 64.20 | 1.37 | Every door in town showed | fireStreet | NIGHT_EMBER | runner [worried → nervous]; fireman [nervous → worried] (shrugOut) | 6 fire crowd, 6 water crowd, door, door, door, door, door, door, door, door, door, door, door, door, stars | wide | — |
@@ -85,13 +85,13 @@
 | 79 | 114.97 | 1.33 | all the way to town. | fireStreet | NIGHT_EMBER | tiny [hollowShock → bigHappy]; pell [hollowShock → happyArcs] | 20 fire crowd, 20 water crowd, door, door, door, door, door, door, door, door, door, door, door, door, beam, lamp, stars | medium, push-in 11 % | — |
 | 80 | 116.30 | 0.97 | Then it stopped, | nightField | NIGHT_EMBER | grandpa [grittedAngry] (push); kid [grittedAngry] (push) | door, glow, lamp, rays, stars, meadow | wide, push-in 10 %, shake | — |
 | 81 | 117.27 | 1.47 | too heavy for two. | nightField | NIGHT_EMBER | grandpa [nervous → worried] (backHurt); kid [worried → nervous] (slump) | door, glow, lamp, stars, meadow | medium, push-in 9 % | — |
-| 82 | 118.73 | 0.97 | Footsteps. | nightField | NIGHT_EMBER | bram [worried] (walk) | lamp, stars, meadow | close-up, pan/whip | pop_soft |
+| 82 | 118.73 | 0.97 | Footsteps. | nightField | NIGHT_EMBER | bram [worried] (walk) | lamp, stars, meadow | close-up, pan/whip | pop_soft, footsteps |
 | 83 | 119.70 | 2.40 | It was Bram, staring at his shoes. | nightField | NIGHT_EMBER | bram [worried → nervous] (slump) | lamp, stars, meadow | close-up, push-in 19 % | — |
 | 84 | 122.10 | 1.60 | "Need a hand?" he asked. | nightField | NIGHT_EMBER | bram [worried → dotSmile] (reachForward) | lamp, stars, meadow | medium, push-in 7 % | bell_pop |
 | 85 | 123.70 | 2.33 | And behind him came the whole town. | nightField | NIGHT_EMBER | bram [dotSmile → bigHappy]; mayor [neutralTalk → eyesClosedTalk] (walk); pell [happyArcs → dotSmile] (walk); fireman [smug → happyArcs] (walk) | 44 fire crowd, 44 water crowd, lamp, stars, meadow | medium, pull-back x2.3, pan/whip, rising | — |
 | 86 | 126.03 | 0.83 | Push. | nightField | NIGHT_EMBER | mayor [grittedAngry] (pushBack); bram [grittedAngry] (pushBack); kid [grittedAngry] (pushBack); pell [grittedAngry] (pushBack) | door, glow, lamp, stars, meadow | medium, push-in 15 %, shake | hit |
-| 87 | 126.87 | 0.80 | Push. | nightField | NIGHT_EMBER | mayor [grittedAngry] (push); bram [grittedAngry] (push); kid [grittedAngry] (push); pell [grittedAngry] (push); grandpa [grittedAngry] (push) | 20 fire crowd, 20 water crowd, door, glow, lamp, rays, stars, meadow | wide, push-in 14 %, shake | hit |
-| 88 | 127.67 | 0.90 | Push! | nightField | NIGHT_EMBER | kid [scream] (pushBack); bram [scream] (pushBack); grandpa [grittedAngry] (pushBack) | door, glow, lamp, stars, meadow | medium, push-in 9 %, shake | hit |
+| 87 | 126.87 | 0.80 | Push. | nightField | NIGHT_EMBER | mayor [grittedAngry] (push); bram [grittedAngry] (push); kid [grittedAngry] (push); pell [grittedAngry] (push); grandpa [grittedAngry] (push) | 20 fire crowd, 20 water crowd, door, glow, lamp, rays, stars, meadow | wide, push-in 14 %, shake | hit, creak_big |
+| 88 | 127.67 | 0.90 | Push! | nightField | NIGHT_EMBER | kid [scream] (pushBack); bram [scream] (pushBack); grandpa [grittedAngry] (pushBack) | door, glow, lamp, stars, meadow | medium, push-in 9 %, shake | hit, creak_big |
 | 89 | 128.57 | 2.00 | The morning came pouring out. | nightField | DAY_SUN | kid [bigHappy → laugh] (armsUp); grandpa [bigHappy → laugh] (armsUp) | 26 fire crowd, 26 water crowd, door, glow, lamp, rays, meadow | wide, shake | thunder, crowd_cheer |
 | 90 | 130.57 | 1.23 | It raced over the field | nightField | NIGHT_EMBER | — | beam, stars, meadow | very wide, push-in 10 %, pan/whip | whoosh_air |
 | 91 | 131.80 | 1.87 | and through every door in town, | fireStreet | DAY_SUN | teacher [bigHappy → laugh] (armsUp); tiny [bigHappy → laugh] (cheerLoop) | 8 fire crowd, 8 water crowd, door, door, door, door, door, door, door, door, door, door, door, door | wide | whoosh_short |
@@ -102,5 +102,5 @@
 | 96 | 139.37 | 1.00 | It was the bread. | nightField | DAY_SUN | kid [disgust] (holdBoth) | 12 fire crowd, 12 water crowd, door, glow, lamp, rays, meadow | close-up, push-in 6 % | pop_b |
 | 97 | 140.37 | 2.70 | Now we all take turns opening the morning. | nightField | DAY_SUN | bram [bigHappy → laugh] (push); kid [bigHappy → laugh] (push); mayor [bigHappy → laugh] (push); grandpa [happyArcs → dotSmile] (wave) | 16 fire crowd, 16 water crowd, door, glow, lamp, rays, meadow | wide, push-in 12 % | transition |
 | 98 | 143.07 | 1.83 | Nobody calls me Wrong Way anymore. | fireStreet | DAY_SUN | bram [bigHappy → laugh] (reachForward); kid [laugh → happyArcs] | 22 fire crowd, 22 water crowd, door, door, door, door, door, door, door, door, door, door, door, door | medium, push-in 15 % | — |
-| 99 | 144.90 | 1.23 | And I still haven't | nightField | INTERIOR_NEUTRAL | kid [bigHappy → blank] (reachForward) | door | medium, push-in 15 % | whoosh_quick |
+| 99 | 144.90 | 1.23 | And I still haven't | nightField | INTERIOR_NEUTRAL | kid [bigHappy → blank] (reachForward) | door | medium, push-in 15 % | whoosh_quick, creak_small |
 | 100 | 146.13 | 1.83 | made it to school. | nightField | INTERIOR_NEUTRAL | kid [deadpan → happyArcs] (shrugOut) | door | close-up, push-in 5 % | — |
