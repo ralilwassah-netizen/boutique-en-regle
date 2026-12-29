@@ -26,3 +26,7 @@ sfx/transition.wav
 sfx/whoosh_air.wav
 sfx/whoosh_quick.wav
 sfx/whoosh_short.wav
+
+# voice-overs stay local (licence, size); the original is in the ElevenLabs history
+projects/*/audio/
+projects/*/words_raw.json
