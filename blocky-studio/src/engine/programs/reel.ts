@@ -8,12 +8,14 @@ import { evalClip, clips, type Pose } from "../anim/clips";
 import { Avatar } from "../avatar/build";
 import { EXPRESSIONS } from "../avatar/faces";
 import { cameraSpeed, evalCamera } from "../camera/eval";
-import { evalStep } from "../core/ease";
+import { evalStep, evalTrack } from "../core/ease";
 import { programs, type Engine, type Stage } from "../Engine";
 import { applyLook, contactShadow, looks } from "../looks";
 import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
+import "../vfx/story";
+import { buildItem, type Item } from "../items";
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
@@ -41,6 +43,12 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     av.root.position.set(a.pos[0], 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
     scene.add(av.root);
+    let held: { item: Item; side: "L" | "R" } | null = null;   // stays upright whatever the arm does
+    if (a.prop && a.prop !== "spear") {
+      const item = buildItem(a.prop, { spin: a.propSpin }), side = a.propHand ?? "R";
+      const turn = new THREE.Group(); turn.add(item.object); item.object.position.set(...((a.propOffset ?? [0, 0.35, 0.3]) as [number, number, number]));
+      const hand = av.handAnchor(side); hand.add(turn); held = { item: { object: turn, update: item.update }, side };
+    }
     if (a.prop === "spear") {
       // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
       const hand = av.handAnchor("R"), g = new THREE.Group();
@@ -73,7 +81,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path };
+    return { av, a, at, blob, path, held };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -88,9 +96,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path }, ai) => {
+    actors.forEach(({ av, a, at, blob, path, held }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.position.set(x, a.lift ? evalTrack(a.lift, local) : 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
@@ -104,6 +112,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       av.setPose(pose);
+      if (held) { held.item.object.rotation.x = ((pose[`${held.side}.shoulderPitch`] ?? 0) - (pose.torsoPitch ?? 0)) * Math.PI / 180; held.item.update(local); }
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });
     evalCamera(camera, spec.camera, local, seed);

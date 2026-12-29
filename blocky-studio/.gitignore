@@ -32,3 +32,6 @@ projects/*/audio/
 projects/*/words_raw.json
 projects/*/sheet_*.json
 projects/*/test_*.json
+# rebuilt by build-video.ts and storyboard.ts
+projects/*/board_labels.json
+projects/*/sounds.json

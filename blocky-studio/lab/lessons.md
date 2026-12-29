@@ -76,6 +76,15 @@ Earlier:
 
 ## Built in
 
+- **Story props and doors** (built for "doors"): `vfx/story.ts` has a hinged `door` that opens on a picture or a light
+  portal, plus `beam`, `glow`, `fridge`, `couch`, `tree`, `rope`; `items.ts` has compass, map, jar, bag and bread as hand
+  props that stay upright. A door that is barely open shows the unlit inside of its frame: the light strip on the jamb hides that.
+- **Bare night field and plain giant door** ("doors", first board: detail 49.5): 28 of 100 frames had an edge density under 3 %.
+  Added `stars` and `meadow` (grass tufts and stones that lean with the wind) to every night and field shot, and planks with studs
+  on `door` when `big` is set. Give every empty set such a layer from the start.
+- **Push-in changes what is visible.** A figure behind a door post, or a child behind the hero's shoulder, looks right at 40 %
+  of a shot and wrong at 95 %. Probe shots with travel at 10 % and 95 %, not only at the storyboard frame.
+- **9:16 framing** (720×1280, fov 47): visible width is 0.49 × the distance, so two people side by side need about 13 units.
 - **Skin showed through faceted hair** (bun, tufts, spikyTop; seen while casting "doors"): the dome is now widened to clear the head (`avatar/hair.ts`).
 - **Characters can wear identity pieces** (`avatar/extras.ts`): in cast.json, `"extras": { beard, moustache, glasses, topHat, hatBand, badge, backpack }`, each a colour, and `"scale": 0.74` for a small child.
 

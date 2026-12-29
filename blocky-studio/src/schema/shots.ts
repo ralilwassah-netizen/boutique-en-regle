@@ -30,7 +30,12 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear"]).optional(),
+  prop: z.enum(["spear", "compass", "map", "jar", "bag", "bread"]).optional(),
+  propHand: z.enum(["L", "R"]).optional(),
+  propOffset: v3.optional(),
+  propSpin: z.number().optional(),
+  /** height above the ground at local frames (climbing, standing on something) */
+  lift: z.array(z.object({ f: z.number(), v: z.number(), ease: z.string().optional() }).strict()).optional(),
   propColor: z.string().optional(),
 }).strict();
 

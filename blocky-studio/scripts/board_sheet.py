@@ -9,7 +9,8 @@ labels = json.load(open(os.path.join(proj, "board_labels.json"), encoding="utf-8
 files = sorted(glob.glob(os.path.join(frames_dir, "*.jpeg")) + glob.glob(os.path.join(frames_dir, "*.jpg")) + glob.glob(os.path.join(frames_dir, "*.png")))
 if len(files) != len(labels):
     sys.exit(f"{len(files)} frames in {frames_dir} but {len(labels)} shots in the storyboard: render storyboard.json again")
-TW, TH, BAR = 300, 400, 64
+TW, BAR = 300, 64
+h0, w0 = cv2.imread(files[0]).shape[:2]; TH = round(TW * h0 / w0)          # tiles keep the video's own shape (3:4 or 9:16)
 tiles = []
 for f, L in zip(files, labels):
     im = cv2.resize(cv2.imread(f), (TW, TH), interpolation=cv2.INTER_AREA)

@@ -42,7 +42,8 @@ const captionText = (spoken: string) => {
   if (low === "i" || low.startsWith("i'")) return "I" + low.slice(1);
   return low;
 };
-const captions = words.map((w, i) => ({ w: captionText(w.w), f: frameOf(i) })).filter((c) => c.w);
+const exact: Record<string, string> = story.captionAt ?? {}; // { "151": "Wrong" }: the caption of one word, written out
+const captions = words.map((w, i) => ({ w: exact[i] ?? captionText(w.w), f: frameOf(i) })).filter((c) => c.w);
 if (captions.length && captions[0].f > 0) captions[0].f = Math.min(captions[0].f, 2); // nothing blank at the start
 
 // caption-only sound words sit in the pause after a spoken word
@@ -100,6 +101,7 @@ const shots = story.shots.map((s: any, i: number) => {
         : to ? [{ f: 0, pos: a.pos }, { f: frames - 1, pos: to }] : undefined;
       return {
       ...a, ...(talkOut?.length ? { talk: talkOut } : {}), ...(pathOut ? { path: pathOut } : {}),
+      ...(a.lift ? { lift: a.lift.map((k: any) => ({ v: k.v, ...(k.ease ? { ease: k.ease } : {}), f: k.word !== undefined ? local(k.word) : k.u !== undefined ? Math.round(k.u * (frames - 1)) : k.f })) } : {}),
       clips: a.clips?.map((c: any) => ({ clip: c.clip, at: c.word !== undefined ? local(c.word) : c.at })),
       faces: a.faces?.map((f: any) => ({ v: f.v, f: f.word !== undefined ? local(f.word) : f.f })),
     }; }),

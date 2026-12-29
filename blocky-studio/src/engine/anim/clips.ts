@@ -40,6 +40,25 @@ clips.add("cheerLoop", {
     rootY: [{ f: 0, v: 0 }, { f: 3, v: 0.15, ease: "sine" }, { f: 6, v: 0, ease: "sine" }, { f: 9, v: 0.15, ease: "sine" }, { f: 12, v: 0, ease: "sine" }],
   },
 });
+const hold = (tracks: Record<string, number>, n = 4): Clip => ({ tracks: Object.fromEntries(Object.entries(tracks).map(([k, v]) => [k, [{ f: 0, v: 0 }, { f: n, v, ease: "snap" }]])) });
+clips.add("holdBoth", hold({ "L.shoulderPitch": 74, "R.shoulderPitch": 74 }));                                             // carrying a map or a rope in front
+clips.add("slump", hold({ torsoPitch: 7, headPitch: 26, "L.shoulderPitch": 8, "R.shoulderPitch": 8 }, 8));                 // staring at the ground
+clips.add("backHurt", hold({ torsoPitch: 22, headPitch: -14, "R.shoulderPitch": -34, "L.shoulderPitch": 26 }, 5));          // bent over, a hand on the back
+clips.add("leanBack", hold({ torsoPitch: -13, headPitch: 10, "L.shoulderPitch": -8, "R.shoulderPitch": -8 }, 1));           // resting against a wall behind
+clips.add("callOut", hold({ "R.shoulderPitch": 138, "R.shoulderRoll": -8, "L.shoulderPitch": 138, "L.shoulderRoll": -8, headPitch: -8 }, 3)); // shouting with both hands up
+clips.add("pointAt", hold({ "R.shoulderPitch": 92, torsoPitch: -5 }, 3));
+clips.add("lookUp", hold({ headPitch: -24, torsoPitch: -4 }, 5));
+clips.add("wipeEyes", hold({ "R.shoulderPitch": 126, "R.shoulderRoll": -40, headPitch: 14 }, 5));
+clips.add("pushBack", {                                                                                                  // shoving with the back, face to the camera
+  loop: true, period: 22,
+  tracks: { ...both("shoulderPitch", [{ f: 0, v: -26 }]), ...both("shoulderRoll", [{ f: 0, v: 22 }]), torsoPitch: [{ f: 0, v: -10 }, { f: 9, v: -20, ease: "sine" }, { f: 22, v: -10, ease: "sine" }], headPitch: [{ f: 0, v: 8 }, { f: 9, v: 17, ease: "sine" }, { f: 22, v: 8, ease: "sine" }],
+    "L.hipPitch": [{ f: 0, v: 12 }], "R.hipPitch": [{ f: 0, v: -6 }] },
+});
+clips.add("push", {                                                                                                       // both hands on something heavy, rocking
+  loop: true, period: 24,
+  tracks: { ...both("shoulderPitch", [{ f: 0, v: 86 }]), torsoPitch: [{ f: 0, v: 15 }, { f: 10, v: 23, ease: "sine" }, { f: 24, v: 15, ease: "sine" }], headPitch: [{ f: 0, v: 6 }],
+    "L.hipPitch": [{ f: 0, v: 22 }], "R.hipPitch": [{ f: 0, v: -26 }] },
+});
 clips.add("walk", {
   loop: true, period: 20,
   tracks: {
