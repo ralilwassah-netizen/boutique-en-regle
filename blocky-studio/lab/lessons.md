@@ -8,6 +8,9 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 ## Open
 
 From the user's sound pack (2026-11-21):
+- **The first frame must already be the surprise** (real TikTok data for "doors", 99 views: about 30 % left at 6 s, 20 % at 12 s, then almost
+  flat; 5.4 % finished 148 s; 10 likes). It opened on a closed door and paid off at 2 s. Open on the wildest image, explain the world after.
+- **Aim at 45-60 s for a new account.** Short cut: `projects/doors-short/` (56 s, new opening). Compare its curve with the long one.
 - **"doors" (73.2): still too calm.** Motion 1.94 against 9.62: faster push-ins and more whip-ins in `make_story.py`.
 - **Night exteriors need props or people** ("doors": edge density 7.5 % against 13.6 %); stars and grass are not enough.
 - **Sun disc blown out** in `vfx/story.ts`: lower its brightness so it keeps a colour.
