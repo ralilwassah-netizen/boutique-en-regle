@@ -95,3 +95,6 @@ Earlier:
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
+- **After each video, deliver the kit**: thumbnail (1080x1920, two or three words, key content in the middle 3:4), post text and an entry in
+  `library/videos.json` (see `library/make_entry.py`), then add the mp4 (under 32 MB: x264 slow, crf 23) and jpg under `media/` to the user's
+  "Mes vidéos animées" artifact, keeping the other files (patch mode).
