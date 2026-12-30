@@ -8,6 +8,11 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 ## Open
 
 From the user's sound pack (2026-11-21):
+- **"doors" (73.2): still too calm.** Motion 1.94 against 9.62: faster push-ins and more whip-ins in `make_story.py`.
+- **Night exteriors need props or people** ("doors": edge density 7.5 % against 13.6 %); stars and grass are not enough.
+- **Sun disc blown out** in `vfx/story.ts`: lower its brightness so it keeps a colour.
+- **Peaks after AAC** ("doors": +1.1 dBTP): limit at 0.68 on 192 kHz audio before encoding, then measure the true peak.
+- **Delivery**: render 150-frame parts, join them, encode yuv420p tv-range BT.709, crf 18 (117 MB became 72 MB).
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
   `riser_fear` before the disaster, `money` on money. They are added to the rain, fire and crowd layers, not instead of them.
