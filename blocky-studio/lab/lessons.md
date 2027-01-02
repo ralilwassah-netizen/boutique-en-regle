@@ -101,3 +101,9 @@ Earlier:
 - **After each video, deliver the kit**: thumbnail (1080x1920, two or three words, key content in the middle 3:4), post text and an entry in
   `library/videos.json` (see `library/make_entry.py`), then add the mp4 (under 32 MB: x264 slow, crf 23) and jpg under `media/` to the user's
   "Mes vidéos animées" artifact, keeping the other files (patch mode).
+- **Water** ("ocean"): `vfx/sea.ts` has fish, spray, torrent, puddle, float, boat, house and seabed; `water` takes `level` keys, `opacity` and `waves`.
+  Keep spray drops near 0.15 studs: at 0.4 they hid every face. Pour with `torrent`, and use `spray` only for loose drops around it.
+  A custom mesh without normals renders black indoors. A wrapper around `water` must set its own height after `update`.
+  A water plane needs to sit above 2 × `waves`, or the ground shows through the troughs.
+- **Score of a bright one-minute story**: the target darkens towards its end, so a daylight episode loses "arc" and some "colour" by design. The flood
+  sound runs under the last silent second on purpose (the video loops), which costs the "sound" points.
