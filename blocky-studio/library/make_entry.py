@@ -39,3 +39,15 @@ Push. Push. Push! The morning came pouring out. And I still haven't made it to s
 "notes":["Version courte de « Doors Open Somewhere New », avec une ouverture plus rapide. Publie-la comme une nouvelle vidéo."]+v["notes"]}
 json.dump([short,v],open('library/videos.json','w'),ensure_ascii=False,indent=1); print(len(short["postTitle"]))
 import re; z=lambda t:re.sub(r"[^a-z' ]","",t.lower().replace("\n"," ")).split(); assert z(script)==z(short["script"]),"script and captions differ"
+ocean={**v,"id":"ocean","title":"There's an Ocean in My Kitchen","made":"2027-01-02","length":"60 s","video":"media/ocean.mp4","thumb":"media/ocean.jpg","file":"theres-an-ocean-in-my-kitchen",
+"postTitle":"I Forgot to Shut ONE Door… Now There's an Ocean in My Kitchen 🌊 (voice: elevenlabs.io)",
+"description":"""In this town, every door opens somewhere new each morning. There's only one rule: always shut it behind you.
+
+Somebody was late for school.
+
+What would come through YOUR door? 👇
+
+An original animated story.
+Voice: elevenlabs.io""","hashtags":"#animation #3danimation #story #storytime #animatedstory #ocean",
+"script":open('projects/ocean/script.txt').read().strip(),"notes":["Épisode 2. La fin renvoie au début : la vidéo peut tourner en boucle."]+v["notes"]}
+json.dump([ocean,short,v],open('library/videos.json','w'),ensure_ascii=False,indent=1); print(len(ocean["postTitle"]))

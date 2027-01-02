@@ -30,12 +30,14 @@ export const actorSpec = z.object({
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
   /** item carried in the right hand */
-  prop: z.enum(["spear", "compass", "map", "jar", "bag", "bread"]).optional(),
+  prop: z.enum(["spear", "compass", "map", "jar", "bag", "bread", "bucket", "rod", "nozzle"]).optional(),
   propHand: z.enum(["L", "R"]).optional(),
   propOffset: v3.optional(),
   propSpin: z.number().optional(),
   /** height above the ground at local frames (climbing, standing on something) */
   lift: z.array(z.object({ f: z.number(), v: z.number(), ease: z.string().optional() }).strict()).optional(),
+  /** whole-body lean in degrees at local frames, feet as pivot (swimming, being thrown): + = forward */
+  pitch: z.array(z.object({ f: z.number(), v: z.number(), ease: z.string().optional() }).strict()).optional(),
   propColor: z.string().optional(),
 }).strict();
 
@@ -54,7 +56,7 @@ export const shotSpec = z.object({
   crowds: z.array(z.object({
     palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
-    mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
+    mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(), y: z.number().optional(), sit: z.number().min(0).max(1).optional(), carry: z.literal("bucket").optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),

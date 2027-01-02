@@ -1,5 +1,26 @@
 [
  {
+  "id": "ocean",
+  "title": "There's an Ocean in My Kitchen",
+  "made": "2027-01-02",
+  "length": "60 s",
+  "format": "9:16, 720 × 1280",
+  "lang": "Anglais",
+  "voice": "Liam (ElevenLabs)",
+  "video": "media/ocean.mp4",
+  "thumb": "media/ocean.jpg",
+  "file": "theres-an-ocean-in-my-kitchen",
+  "postTitle": "I Forgot to Shut ONE Door… Now There's an Ocean in My Kitchen 🌊 (voice: elevenlabs.io)",
+  "description": "In this town, every door opens somewhere new each morning. There's only one rule: always shut it behind you.\n\nSomebody was late for school.\n\nWhat would come through YOUR door? 👇\n\nAn original animated story.\nVoice: elevenlabs.io",
+  "hashtags": "#animation #3danimation #story #storytime #animatedstory #ocean",
+  "script": "I forgot to shut one door. Now there's an ocean in my kitchen.\n\nIn this world, every door opens somewhere new each morning. And there's only one rule. Always shut it behind you.\n\nBut I was late for school. So I left it open. Just a little.\n\nFirst came a puddle. Then a fish. Then the whole sea.\n\nThe mayor pushed the door. It pushed back. Bram checked his compass, and floated away. The firemen brought a hose. That did not help.\n\nBy noon, the whole town was sitting on the roofs.\n\nSo I took a big breath, and swam through the door.\n\nOn the other side, there was no water at all. Just sand, one boat, and one very small captain. \"Somebody stole my sea,\" she said.\n\nNobody stole it. I just forgot to shut the door.\n\nSo the whole town grabbed buckets, and we gave it all back. Even the fish.\n\nThen I shut the door. And from the other side, she knocked twice. That means thank you.\n\nI was so proud, I ran all the way to school. And guess what I forgot.",
+  "notes": [
+   "Épisode 2. La fin renvoie au début : la vidéo peut tourner en boucle.",
+   "Voix du plan gratuit : garde « elevenlabs.io » dans le titre et ne monétise pas la vidéo.",
+   "18 bruitages viennent d'un pack sans licence indiquée. Ils peuvent être remplacés."
+  ]
+ },
+ {
   "id": "doors-short",
   "title": "The Volcano Fridge",
   "made": "2026-12-30",

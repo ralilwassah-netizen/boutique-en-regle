@@ -314,17 +314,17 @@ vfx.add("water", (p) => {
       uT: { value: 0 }, uDeep: { value: new THREE.Color(p.deep ?? "#58bcc6") }, uLight: { value: new THREE.Color(p.light ?? "#8fd6da") },
       uLine: { value: new THREE.Color(p.line ?? "#eafcff") }, uLineAmt: { value: p.lineAmount ?? 0.75 },
       uFoam: { value: new THREE.Color(p.foam ?? "#f2fbfc") }, uFoamAmt: { value: p.foamAmount ?? 0.12 },
-      uGlint: { value: hdr(p.glint ?? "#ffffff", p.glintGain ?? 0) }, uScale: { value: p.scale ?? 0.42 }, uFlow: { value: p.flow ?? 0.5 },
+      uGlint: { value: hdr(p.glint ?? "#ffffff", p.glintGain ?? 0) }, uScale: { value: p.scale ?? 0.42 }, uFlow: { value: p.flow ?? 0.5 }, uAlpha: { value: p.opacity ?? 1 }, uWave: { value: p.waves ?? 0 },
     }]),
     vertexShader: /* glsl */ `
       #include <fog_pars_vertex>
-      varying vec3 vW;
-      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
+      varying vec3 vW; uniform float uT, uWave;
+      void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; w.y += uWave * (sin(w.x * 0.31 + uT * 2.1) + sin(w.z * 0.37 - uT * 1.7) * 0.8 + sin((w.x + w.z) * 0.9 + uT * 3.3) * 0.25); vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
         #include <fog_vertex>
       }`,
     fragmentShader: /* glsl */ `
       #include <fog_pars_fragment>
-      uniform float uT, uScale, uFlow, uLineAmt, uFoamAmt; uniform vec3 uDeep, uLight, uLine, uFoam, uGlint; varying vec3 vW;
+      uniform float uT, uScale, uFlow, uLineAmt, uFoamAmt, uAlpha; uniform vec3 uDeep, uLight, uLine, uFoam, uGlint; varying vec3 vW;
       vec2 h2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
       float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -354,16 +354,19 @@ vfx.add("water", (p) => {
         float foam = smoothstep(1.0 - uFoamAmt, 1.0, n(q * 1.3 + vec2(-uT * 0.15, uT * uFlow)) * 0.6 + lines * 0.5);
         col = mix(col, uFoam, foam);
         float g = smoothstep(0.985, 1.0, n(q * 7.0 + vec2(uT * 1.3, -uT * 2.1))) * lines;
-        gl_FragColor = vec4(col + uGlint * g, 1.0);
+        gl_FragColor = vec4(col + uGlint * g, uAlpha);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
         #include <fog_fragment>
       }`,
+    transparent: (p.opacity ?? 1) < 1, side: p.doubleSide ? THREE.DoubleSide : THREE.FrontSide,
   });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1]), mat);
+  const seg = p.waves ? 120 : 1, m = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1], seg, seg), mat), y0 = (p.pos ?? [0, 0, 0])[1];
   m.rotation.x = -Math.PI / 2;
   m.position.set(...((p.pos ?? [0, 0, 0]) as [number, number, number]));
-  return { object: m, update: (f) => { mat.uniforms.uT.value = f / 30; } };
+  const level = p.level as [number, number][] | undefined; // [frame, height] keys: the water rises or falls
+  const at = (f: number) => { if (!level) return 0; if (f <= level[0][0]) return level[0][1]; for (let i = 1; i < level.length; i++) if (f <= level[i][0]) { const u = (f - level[i - 1][0]) / Math.max(1e-6, level[i][0] - level[i - 1][0]); return level[i - 1][1] + (level[i][1] - level[i - 1][1]) * (u * u * (3 - 2 * u)); } return level[level.length - 1][1]; };
+  return { object: m, update: (f) => { mat.uniforms.uT.value = f / 30; m.position.y = y0 + at(f); } };
 });
 
 // ---------------------------------------------------------------- cloud (a personal rain cloud)

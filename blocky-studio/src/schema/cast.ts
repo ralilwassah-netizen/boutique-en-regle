@@ -21,7 +21,7 @@ export const characterDef = z.object({
     legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional() }).strict(),
   }).strict(),
   /** identity pieces, each a colour; hatBand goes with topHat */
-  extras: z.object({ beard: hex, moustache: hex, glasses: hex, topHat: hex, hatBand: hex, badge: hex, backpack: hex }).partial().strict().optional(),
+  extras: z.object({ beard: hex, moustache: hex, glasses: hex, topHat: hex, hatBand: hex, badge: hex, backpack: hex, captainHat: hex }).partial().strict().optional(),
   /** overall size (1 = normal); use about 0.75 for a small child */
   scale: z.number().min(0.6).max(1.2).optional(),
 }).strict();

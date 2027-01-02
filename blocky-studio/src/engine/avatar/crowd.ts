@@ -42,6 +42,10 @@ export type CrowdSpec = {
   /** studs per frame (walk 0.2, run 0.42) and running pose */
   speed?: number;
   run?: boolean;
+  /** height they stand at, fraction that sit, and something carried in front with both hands */
+  y?: number;
+  sit?: number;
+  carry?: "bucket";
 };
 
 export const buildCrowd = (spec: CrowdSpec) => {
@@ -67,10 +71,13 @@ export const buildCrowd = (spec: CrowdSpec) => {
     return {
       x: x0 + r() * W, z: z0 + r() * D, yaw: baseYaw + (r() - 0.5) * 0.5, walking, travel: walkYaw + (back ? Math.PI : 0),
       cheer: !walking && r() < (spec.cheer ?? 0.15), spear: r() < (spec.spears ?? 0), phase: r() * 12, rate: 0.8 + r() * 0.45, i,
-      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0,
+      skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, sit: hash01(i * 11 + 5, seed + 77) < (spec.sit ?? 0),
     };
   });
+  const pails = spec.carry ? mk(new THREE.CylinderGeometry(0.72, 0.5, 1.1, 12)) : null, pond = spec.carry ? mk(new THREE.CylinderGeometry(0.62, 0.62, 0.1, 12)) : null;
+  if (pond) (pond.material as THREE.MeshStandardMaterial).color.set("#4fb8d6");
   const c = new THREE.Color();
+  if (pails) who.forEach((_, i) => pails.setColorAt(i, c.set(["#9aa8b4", "#d8503e", "#e8b83a", "#4a8ac0"][i % 4])));
   who.forEach((w, i) => {
     const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
     torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
@@ -126,16 +133,19 @@ export const buildCrowd = (spec: CrowdSpec) => {
         const t = ((f * w.rate + w.phase) / 12) * Math.PI * 2;
         up = (162 + 12 * Math.sin(t)) * (Math.PI / 180); upR = up * 0.93;
         bob = 0.15 * Math.abs(Math.sin(t));
-      } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1; // a few hold their arms slightly forward
-      base.makeRotationY(yaw).setPosition(x, bob, z);
+      } else if (hash01(w.i, seed) < 0.25) up = upR = 0.1;
+      if (spec.carry) up = upR = 1.05;
+      if (w.sit) { up = upR = 0.45; bob = -1.55; } // a few hold their arms slightly forward
+      base.makeRotationY(yaw).setPosition(x, bob + (spec.y ?? 0), z);
       if (w.walking && spec.run) base.multiply(tilt.makeRotationX(0.42)); // lean into the run
-      put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
+      put(legL, w.i, 0.5, 2, 0, w.sit ? -1.5 : -swing); put(legR, w.i, -0.5, 2, 0, w.sit ? -1.5 : swing);
+      if (pails && pond) { put(pails, w.i, 0, 2.75, 1.75); put(pond, w.i, 0, 3.3, 1.75); }
       put(torso, w.i, 0, 3, 0); put(hair, w.i, 0, 4.72, 0);
       put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
       const grp = groups.get(w.skin + ":" + w.face)!;
       put(grp.im, w.slot, 0, 3.96, 0);
     }
-    for (const im of [legL, legR, torso, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
+    for (const im of [legL, legR, torso, armL, armR, hair, ...(pails && pond ? [pails, pond] : [])]) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
     for (const grp of groups.values()) {
       grp.im.instanceMatrix.needsUpdate = true;

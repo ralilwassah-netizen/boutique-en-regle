@@ -3,7 +3,7 @@
 import * as THREE from "three";
 
 export type Item = { object: THREE.Group; update: (f: number) => void };
-export const ITEMS = ["compass", "map", "jar", "bag", "bread"] as const;
+export const ITEMS = ["compass", "map", "jar", "bag", "bread", "bucket", "rod", "nozzle"] as const;
 const M = (color: string, o: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...o });
 const put = (g: THREE.Object3D, geo: THREE.BufferGeometry, m: THREE.Material, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) => {
   const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); k.rotation.set(rx, ry, rz); k.castShadow = k.receiveShadow = true; g.add(k); return k;
@@ -26,7 +26,7 @@ const mapTexture = () => canvasTex(768, 512, (g) => {
   g.strokeStyle = "#7a5a2c"; g.lineWidth = 12; g.strokeRect(6, 6, 756, 500);
 });
 
-export const buildItem = (name: string, o: { spin?: number; seedPhase?: number } = {}): Item => {
+export const buildItem = (name: string, o: { spin?: number; seedPhase?: number; color?: string } = {}): Item => {
   const g = new THREE.Group();
   let update = (_: number) => {};
   if (name === "compass") {
@@ -63,6 +63,14 @@ export const buildItem = (name: string, o: { spin?: number; seedPhase?: number }
     put(loaf, new THREE.CapsuleGeometry(0.3, 1.1, 6, 12), crust);
     for (const k of [-0.35, 0, 0.35]) put(loaf, Bx(0.34, 0.08, 0.1), M("#e0b478"), 0, k, 0.27, 0, 0, 0.5);
     for (const [a, b, r] of [[0.16, 0.42, 0.13], [-0.14, 0.14, 0.1], [0.1, -0.22, 0.12], [-0.12, -0.5, 0.09], [0.0, 0.68, 0.1]]) put(loaf, new THREE.SphereGeometry(r, 8, 6), mould, a, b, 0.24); // three years old
+  } else if (name === "bucket") {
+    const tin = M(o.color ?? "#9aa8b4", { metalness: 0.25, roughness: 0.45, side: THREE.DoubleSide });
+    put(g, new THREE.CylinderGeometry(0.72, 0.5, 1.1, 18, 1, true), tin); put(g, new THREE.CylinderGeometry(0.5, 0.5, 0.06, 18), tin, 0, -0.52); put(g, new THREE.TorusGeometry(0.72, 0.06, 8, 24), tin, 0, 0.55, 0, Math.PI / 2);
+    put(g, new THREE.CylinderGeometry(0.67, 0.67, 0.04, 18), M("#4fb8d6", { roughness: 0.2, emissive: "#2a8ab0", emissiveIntensity: 0.3 }), 0, 0.42); put(g, new THREE.TorusGeometry(0.7, 0.045, 8, 20, Math.PI), M("#5a636c"), 0, 0.55, 0);
+  } else if (name === "rod") {
+    put(g, new THREE.CylinderGeometry(0.05, 0.1, 5.6, 8), M("#8a5a30"), 0, 1.9, 1.5, 0.7); put(g, new THREE.CylinderGeometry(0.022, 0.022, 3.8, 5), M("#f4f4f4"), 0, 2.15, 3.3); put(g, new THREE.SphereGeometry(0.2, 10, 8), M("#e0402e"), 0, 0.3, 3.3);
+  } else if (name === "nozzle") {
+    put(g, new THREE.CylinderGeometry(0.16, 0.3, 1.5, 14), M("#e0b040", { metalness: 0.4, roughness: 0.35 }), 0, 0, 0.6, Math.PI / 2); put(g, new THREE.CylinderGeometry(0.24, 0.24, 0.9, 14), M("#b8322a"), 0, 0, -0.4, Math.PI / 2);
   }
   return { object: g, update };
 };

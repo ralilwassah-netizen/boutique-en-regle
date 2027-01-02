@@ -54,6 +54,16 @@ clips.add("pushBack", {                                                         
   tracks: { ...both("shoulderPitch", [{ f: 0, v: -26 }]), ...both("shoulderRoll", [{ f: 0, v: 22 }]), torsoPitch: [{ f: 0, v: -10 }, { f: 9, v: -20, ease: "sine" }, { f: 22, v: -10, ease: "sine" }], headPitch: [{ f: 0, v: 8 }, { f: 9, v: 17, ease: "sine" }, { f: 22, v: 8, ease: "sine" }],
     "L.hipPitch": [{ f: 0, v: 12 }], "R.hipPitch": [{ f: 0, v: -6 }] },
 });
+clips.add("sit", { tracks: { ...both("hipPitch", [{ f: 0, v: 86 }]), torsoPitch: [{ f: 0, v: -3 }] } });                      // lift = seat height - 1.5
+clips.add("tread", {                                                                                                      // keeping afloat, upright
+  loop: true, period: 24,
+  tracks: { ...both("shoulderRoll", [{ f: 0, v: 82 }, { f: 12, v: 54, ease: "sine" }, { f: 24, v: 82, ease: "sine" }]), ...both("shoulderPitch", [{ f: 0, v: 24 }]), "L.hipPitch": [{ f: 0, v: 22 }, { f: 12, v: -22, ease: "sine" }, { f: 24, v: 22, ease: "sine" }], "R.hipPitch": [{ f: 0, v: -22 }, { f: 12, v: 22, ease: "sine" }, { f: 24, v: -22, ease: "sine" }] },
+});
+clips.add("swim", {                                                                                                       // breast stroke and flutter kick; lay the actor down with "pitch"
+  loop: true, period: 26,
+  tracks: { ...both("shoulderPitch", [{ f: 0, v: 172 }, { f: 13, v: 96, ease: "sine" }, { f: 26, v: 172, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: 6 }, { f: 9, v: 62, ease: "sine" }, { f: 15, v: 50, ease: "sine" }, { f: 26, v: 6, ease: "sine" }]), headPitch: [{ f: 0, v: -42 }],
+    "L.hipPitch": [{ f: 0, v: 24 }, { f: 6.5, v: -24, ease: "sine" }, { f: 13, v: 24, ease: "sine" }, { f: 19.5, v: -24, ease: "sine" }, { f: 26, v: 24, ease: "sine" }], "R.hipPitch": [{ f: 0, v: -24 }, { f: 6.5, v: 24, ease: "sine" }, { f: 13, v: -24, ease: "sine" }, { f: 19.5, v: 24, ease: "sine" }, { f: 26, v: -24, ease: "sine" }] },
+});
 clips.add("push", {                                                                                                       // both hands on something heavy, rocking
   loop: true, period: 24,
   tracks: { ...both("shoulderPitch", [{ f: 0, v: 86 }]), torsoPitch: [{ f: 0, v: 15 }, { f: 10, v: 23, ease: "sine" }, { f: 24, v: 15, ease: "sine" }], headPitch: [{ f: 0, v: 6 }],

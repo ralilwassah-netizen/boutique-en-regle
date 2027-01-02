@@ -15,6 +15,7 @@ import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import "../vfx/story";
+import "../vfx/sea";
 import { buildItem, type Item } from "../items";
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
@@ -42,10 +43,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
     av.root.position.set(a.pos[0], 0, a.pos[1]);
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
+    av.root.rotation.order = "YXZ";
     scene.add(av.root);
     let held: { item: Item; side: "L" | "R" } | null = null;   // stays upright whatever the arm does
     if (a.prop && a.prop !== "spear") {
-      const item = buildItem(a.prop, { spin: a.propSpin }), side = a.propHand ?? "R";
+      const item = buildItem(a.prop, { spin: a.propSpin, color: a.propColor }), side = a.propHand ?? "R";
       const turn = new THREE.Group(); turn.add(item.object); item.object.position.set(...((a.propOffset ?? [0, 0.35, 0.3]) as [number, number, number]));
       const hand = av.handAnchor(side); hand.add(turn); held = { item: { object: turn, update: item.update }, side };
     }
@@ -98,7 +100,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path, held }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, a.lift ? evalTrack(a.lift, local) : 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.position.set(x, a.lift ? evalTrack(a.lift, local) : 0, z); av.root.rotation.y = heading; av.root.rotation.x = a.pitch ? evalTrack(a.pitch, local) * Math.PI / 180 : 0; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time

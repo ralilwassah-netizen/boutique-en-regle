@@ -41,6 +41,13 @@ export const buildHeadExtras = (e: NonNullable<CharacterDef["extras"]>) => {
     add(g, new THREE.CylinderGeometry(0.68, 0.64, 0.85, 28), m, [0, 1.46, 0]);
     add(g, new THREE.CylinderGeometry(0.665, 0.655, 0.15, 28), matte(e.hatBand ?? "#d9a93a"), [0, 1.14, 0]);
   }
+  if (e.captainHat) { // a ship captain's cap, a size too big
+    const g0 = g, hat = new THREE.Group(); hat.position.y = 0.12; g0.add(hat);
+    const m = matte(e.captainHat), gold = matte("#f0c030", { roughness: 0.45 });
+    add(hat, new THREE.CylinderGeometry(0.76, 0.72, 0.34, 28), m, [0, 1.06, 0]); add(hat, new THREE.CylinderGeometry(1.08, 0.78, 0.36, 28), matte("#fbf8f0"), [0, 1.4, 0.02], [0.06, 0, 0]); add(hat, new THREE.CylinderGeometry(1.0, 1.08, 0.08, 28), matte("#fbf8f0"), [0, 1.62, 0.03], [0.06, 0, 0]);
+    add(hat, new THREE.CylinderGeometry(0.775, 0.755, 0.08, 28), gold, [0, 0.96, 0]); add(hat, new THREE.CylinderGeometry(0.8, 0.8, 0.07, 28, 1, false, -1.15, 2.3), matte("#15171e", { roughness: 0.35 }), [0, 0.95, 0.14], [0.06, 0, 0]);
+    add(hat, box(0.1, 0.36, 0.08), gold, [0, 1.32, 0.9]); add(hat, box(0.34, 0.09, 0.08), gold, [0, 1.2, 0.87]); add(hat, box(0.22, 0.08, 0.08), gold, [0, 1.42, 0.93]);
+  }
   if (e.badge) { // turns a brimmed hat into a fire helmet: a ridge over the top and a shield on the front
     const m = matte(e.badge);
     add(g, box(0.12, 0.2, 1.2), m, [0, 1.38, 0]);

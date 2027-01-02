@@ -49,4 +49,4 @@ How to place them:
 | `hiss` | 3.0 s | single event | Steam.wav |
 
 ## Made in code (no recording, no licence): `scripts/synth_sfx.py`
-`creak_big` (giant door), `creak_small` (house doors), `door_shut`, `footsteps`, `wind_night` (background layer, give it `dur`).
+`creak_big` (giant door), `creak_small` (house doors), `door_shut`, `footsteps`, `wind_night` (background layer, give it `dur`), `water_rush` (background layer), `knock`, `bubbles`.

@@ -34,3 +34,11 @@ save("footsteps", steps)
 save("door_shut", thud(40, 88, 0.45) + 0.4 * np.pad(thud(41, 150, 0.3), (int(0.03 * SR), int(0.12 * SR)))[: int(0.45 * SR)])
 n = 24 * SR; t = np.arange(n) / SR; r = np.random.default_rng(9)          # wind: periodic, so it loops without a seam
 save("wind_night", band(r.standard_normal(n), 120, 420) * (1 + 0.5 * np.sin(2 * np.pi * t / 8) + 0.3 * np.sin(2 * np.pi * t / 4.8 + 1)) + 0.25 * band(r.standard_normal(n), 500, 900) * (1 + np.sin(2 * np.pi * t / 6)) / 2)
+# ---- episode 2: water, knocks, bubbles
+n = 6 * SR; t = np.arange(n) / SR; r = np.random.default_rng(31)
+save("water_rush", band(r.standard_normal(n), 180, 900) * (1 + 0.25 * np.sin(2 * np.pi * 1.7 * t) + 0.2 * np.sin(2 * np.pi * 4.3 * t)) + 0.5 * band(r.standard_normal(n), 1500, 6000) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 2.9 * t))) + 0.8 * band(r.standard_normal(n), 50, 160))
+click = np.zeros(int(0.22 * SR)); click[0] = 1.0; a1, a2 = reson(click, 210, 40), reson(click, 480, 90); save("knock", a1 / np.abs(a1).max() + 0.6 * a2 / np.abs(a2).max() + 0.5 * thud(61, 130, 0.22))
+b = np.zeros(int(1.3 * SR)); r = np.random.default_rng(17)
+for i in range(22):
+    d = 0.05 + 0.07 * r.random(); u = np.arange(int(d * SR)) / SR; f0 = 320 + 620 * r.random(); w = np.sin(2 * np.pi * (f0 * u + f0 * 2.2 * u * u)) * np.sin(np.pi * u / d) ** 1.5 * (0.3 + 0.7 * r.random()); a = int(r.random() ** 1.3 * 1.15 * SR); b[a:a + len(w)] += w
+save("bubbles", b)
